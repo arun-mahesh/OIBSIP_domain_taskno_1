@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f1feff;
+            font-family: Arial, sans-serif;
+        }
+        
+        .calculator {
+            background-color: #00a6ff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 275px;
+        }
+
+        .display {
+            width: 93%;
+            height: 50px;
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-align: right;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgb(255, 255, 255);
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .operator {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .equal {
+            background-color: #22c55e;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .clear {
+            background-color: #ef4444;
+            color: white;
+            grid-column: span 2;
+        }
+        .delete{
+            background-color: #f59e0b;
+            color:white;
+        }
+    </style>
+</head>
+
+<body>
+<title>Calculator</title>
+<div class="calculator">
+    <input type="text" class="display" id="display" disabled>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="delete" onclick="deleteLast()">Del</button>
+        <button class="operator" onclick="setOperator('/')">/</button>
+
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button class="operator" onclick="setOperator('*')">*</button>
+
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button class="operator" onclick="setOperator('-')">-</button>
+
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button class="operator" onclick="setOperator('+')">+</button>
+
+        <button onclick="appendNumber('0')">0</button>
+        <button onclick="appendNumber('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById("display");
+
+    let firstNumber = "";
+    let secondNumber = "";
+    let operator = "";
+    let isSecond = false;
+
+    function appendNumber(num) {
+        if (!isSecond) {
+            firstNumber += num;
+            display.value = firstNumber;
+        } else {
+            secondNumber += num;
+            display.value = secondNumber;
+        }
+    }
+
+    function setOperator(op) {
+        if (firstNumber === "") return;
+        operator = op;
+        isSecond = true;
+    }
+
+    function calculate() {
+        let result = 0;
+        let a = parseFloat(firstNumber);
+        let b = parseFloat(secondNumber);
+
+        if (operator === "+") {
+            result = a + b;
+        } else if (operator === "-") {
+            result = a - b;
+        } else if (operator === "*") {
+            result = a * b;
+        } else if (operator === "/") {
+            result = b !== 0 ? a / b : "Error";
+        }
+
+        display.value = result;
+
+        // reset
+        firstNumber = result.toString();
+        secondNumber = "";
+        operator = "";
+        isSecond = false;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+        firstNumber = "";
+        secondNumber = "";
+        operator = "";
+        isSecond = false;
+
+    }
+    function deleteLast() {
+    if (!isSecond) {
+        firstNumber = firstNumber.slice(0, -1);
+        display.value = firstNumber;
+    } else {
+        secondNumber = secondNumber.slice(0, -1);
+        display.value = secondNumber;
+    }
+}
+</script>
+
+</body>
+</html>
